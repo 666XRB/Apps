@@ -1,0 +1,16 @@
+//! Tauri 命令
+pub mod app_commands;
+pub mod backup_commands;
+pub mod browser_search;
+pub mod category_commands;
+pub mod data_dir_commands;
+pub mod file_watcher_commands;
+pub mod history_commands;
+pub mod icon_commands;
+pub mod project_commands;
+pub mod search_commands;
+pub mod settings_commands;
+pub mod sys_commands;
+pub mod website_commands;
+pub mod window_commands;
+pub mod window_settings;

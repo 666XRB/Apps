@@ -1,0 +1,109 @@
+/* 全局样式入口
+   注意：@import 必须在 @tailwind 之前 */
+@import "./tokens.css";
+@import "./scrollbar.css";
+@import "./animations.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== 全局基础样式 ===== */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  color: var(--text-primary);
+  background: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* 主窗口 / 设置窗口 圆角（CSS 变量驱动，外观设置里实时改）
+   在 transparent 窗口上，body 圆角会让 WebView2 把超出部分透明 → 真"圆角窗口" */
+body {
+  overflow: hidden;
+  background: transparent;
+}
+
+/* 区分不同窗口：用 data-window-kind attribute 切换圆角源 */
+body[data-window-kind="main"],
+body[data-window-kind="settings"] {
+  border-radius: var(--window-border-radius, 12px);
+}
+body[data-window-kind="search"] {
+  border-radius: var(--search-box-border-radius, 12px);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+input,
+textarea {
+  font-family: inherit;
+  user-select: text;
+  outline: none;
+  border: none;
+  background: transparent;
+  color: inherit;
+}
+
+/* 彻底去除 focus 时的所有 outline / ring
+   包括 WebView2、Chromium 默认的用户代理样式 */
+input:focus,
+input:focus-visible,
+input:focus-within,
+textarea:focus,
+textarea:focus-visible,
+textarea:focus-within,
+select:focus {
+  outline: none !important;
+  outline-color: transparent !important;
+  outline-offset: 0 !important;
+  outline-width: 0 !important;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* 按钮只去 outline，保留 box-shadow（hover 时用） */
+button:focus,
+button:focus-visible {
+  outline: none !important;
+  outline-color: transparent !important;
+  outline-offset: 0 !important;
+  outline-width: 0 !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 隐藏 IE/Edge 旧版的 focus 矩形 */
+::-ms-clear,
+::-ms-reveal {
+  display: none;
+}
+
+a {
+  color: var(--system-blue);
+  text-decoration: none;
+}
+
+/* 拖拽标题栏时的状态 */
+body.is-dragging {
+  cursor: default;
+}

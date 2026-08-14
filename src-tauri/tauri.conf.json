@@ -1,0 +1,98 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Apps",
+  "version": "0.1.0",
+  "identifier": "com.apps.launcher",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Apps",
+        "width": 820,
+        "height": 560,
+        "minWidth": 640,
+        "minHeight": 400,
+        "decorations": false,
+        "transparent": true,
+        "center": true,
+        "resizable": true,
+        "visible": false,
+        "shadow": false
+      },
+      {
+        "label": "search",
+        "title": "Apps Search",
+        "width": 560,
+        "height": 400,
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "center": true,
+        "resizable": false,
+        "visible": false,
+        "focus": false,
+        "skipTaskbar": true,
+        "shadow": false
+      },
+      {
+        "label": "settings",
+        "title": "Apps - 设置",
+        "width": 720,
+        "height": 520,
+        "minWidth": 640,
+        "minHeight": 460,
+        "decorations": false,
+        "visible": false,
+        "resizable": true,
+        "skipTaskbar": true,
+        "transparent": true,
+        "shadow": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' asset: https://asset.localhost data:; style-src 'self' 'unsafe-inline'; script-src 'self'",
+      "assetProtocol": {
+        "enable": true,
+        "scope": [
+          "$RESOURCE/**",
+          "$APPDATA/**",
+          "$APPCONFIG/**",
+          "$APPLOCALDATA/**",
+          "$DOCUMENT/**",
+          "$DOWNLOAD/**",
+          "$HOME/**",
+          "$DESKTOP/**"
+        ]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "resources": {
+      "resources/weixin.jpg": "resources/weixin.jpg",
+      "resources/zhifubao.jpg": "resources/zhifubao.jpg"
+    },
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "wix": {
+        "language": ["zh-CN"]
+      },
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

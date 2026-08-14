@@ -1,0 +1,96 @@
+[package]
+name = "apps"
+version = "0.1.0"
+description = "Apps - macOS style app launcher for Windows"
+authors = ["you"]
+edition = "2021"
+
+[lib]
+name = "apps_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# Tauri 核心
+tauri = { version = "2", features = ["protocol-asset", "tray-icon"] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-single-instance = "2"
+
+# 序列化
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# 异步运行时
+tokio = { version = "1", features = ["full"] }
+
+# 数据库（SQLite）
+sqlx = { version = "0.8", features = ["runtime-tokio", "sqlite", "chrono", "macros"] }
+
+# 工具
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "1"
+anyhow = "1"
+
+# 日志
+log = "0.4"
+env_logger = "0.11"
+
+# 图标相关
+sha2 = "0.10"
+base64 = "0.22"
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+# HTTP 客户端（用于 URL 自动读取 title + favicon）
+# rustls-tls 避免依赖系统 OpenSSL，Windows 上零额外安装
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "gzip", "brotli"] }
+
+# 文件系统监控（用于实时同步文件位置）
+notify = "6"
+
+# HTML 解析（提取 title / favicon 链接）
+regex = "1"
+
+# 字符编码探测（处理 GBK 等非 UTF-8 中文站点）
+encoding_rs = "0.8"
+
+# Windows API
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Registry",
+    "Win32_System_LibraryLoader",
+    "Win32_Storage_FileSystem",
+    "Win32_Foundation",
+] }
+# 自启动注册表
+winreg = "0.52"
+
+# Phase 2+ 启用
+fuzzy-matcher = "0.3"
+
+# 拼音匹配（搜索「必剪」可用 "b" 或 "bj" 或 "jian" 匹配）
+pinyin = "0.10"
+
+# URL 编码（用于浏览器搜索的 URL 拼接）
+urlencoding = "2"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
+
+[profile.dev]
+incremental = true

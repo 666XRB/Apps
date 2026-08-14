@@ -1,0 +1,126 @@
+/* ====================================================================
+   macOS Design Tokens — Apps 桌面启动器
+   所有颜色、间距、圆角的 CSS 变量定义
+   主题切换通过 [data-theme="dark"] 在 <html> 根节点上控制
+   ==================================================================== */
+
+:root {
+  /* ===== 圆角体系 ===== */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* ===== 字号 ===== */
+  --text-2xs: 10px;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 13px;
+  --text-md: 15px;
+  --text-lg: 17px;
+  --text-xl: 20px;
+
+  /* ===== 字体族 ===== */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter",
+    "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+
+  /* ===== 阴影 ===== */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-menu: 0 6px 20px rgba(0, 0, 0, 0.18);
+
+  /* ===== 间距 ===== */
+  --space-titlebar: 28px;
+  --space-toolbar: 44px;
+  --space-inspector: 24px;
+  --space-sidebar: 220px;
+
+  /* ===== 缓动 ===== */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ===== 浅色模式（默认） ===== */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f7;
+  --bg-content: #ffffff;
+  --bg-titlebar: rgba(246, 246, 248, 0.85);
+  --bg-sidebar: rgba(236, 236, 236, 0.8);
+
+  --text-primary: #1d1d1f;
+  --text-secondary: #424245;
+  --text-tertiary: #86868b;
+
+  --border-primary: rgba(0, 0, 0, 0.1);
+  --border-subtle: rgba(0, 0, 0, 0.05);
+
+  --hover: rgba(0, 0, 0, 0.04);
+  --selected: rgba(0, 122, 255, 0.2);
+  --selected-strong: rgba(0, 122, 255, 0.95);
+
+  --system-blue: #007aff;
+  --system-red: #ff3b30;
+  --system-yellow: #ff9500;
+  --system-green: #34c759;
+
+  /* Traffic Lights（红绿灯） */
+  --traffic-close: #ff5f57;
+  --traffic-min: #ffbd2e;
+  --traffic-max: #28c840;
+}
+
+/* ===== 深色模式（手动） ===== */
+[data-theme="dark"] {
+  --bg-primary: #252525;
+  --bg-secondary: #1e1e1e;
+  --bg-content: #2a2a2a;
+  --bg-titlebar: rgba(40, 40, 40, 0.85);
+  --bg-sidebar: rgba(45, 45, 45, 0.8);
+
+  --text-primary: #f5f5f7;
+  --text-secondary: #e5e5e7;
+  --text-tertiary: #86868b;
+
+  --border-primary: rgba(255, 255, 255, 0.1);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+
+  --hover: rgba(255, 255, 255, 0.06);
+  --selected: rgba(0, 122, 255, 0.3);
+  --selected-strong: rgba(10, 132, 255, 0.95);
+
+  --system-blue: #0a84ff;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-menu: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+/* ===== 跟随系统 ===== */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    --bg-primary: #252525;
+    --bg-secondary: #1e1e1e;
+    --bg-content: #2a2a2a;
+    --bg-titlebar: rgba(40, 40, 40, 0.85);
+    --bg-sidebar: rgba(45, 45, 45, 0.8);
+
+    --text-primary: #f5f5f7;
+    --text-secondary: #e5e5e7;
+    --text-tertiary: #86868b;
+
+    --border-primary: rgba(255, 255, 255, 0.1);
+    --border-subtle: rgba(255, 255, 255, 0.05);
+
+    --hover: rgba(255, 255, 255, 0.06);
+    --selected: rgba(0, 122, 255, 0.3);
+    --selected-strong: rgba(10, 132, 255, 0.95);
+
+    --system-blue: #0a84ff;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+    --shadow-menu: 0 6px 20px rgba(0, 0, 0, 0.6);
+  }
+}
